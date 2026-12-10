@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>حفل زفاف عمر & ميار</title>
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    @font-face {
+      font-family: 'CustomNamesFont5';
+      src: url('./5.woff2') format('woff2'),
+           url('./5.ttf') format('truetype'),
+           url('./5.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-warm-cream: #f8f5ef;
+      --bg-linen: #ece7de;
+      --card-glass: rgba(254, 252, 248, 0.95);
+
+      --espresso-ink: #323a2c;
+      --taupe-soft: #6c695d;
+      --sage-olive: #6e7f63;
+      --sage-deep: #4c5c43;
+      --honey-gold: #b4935a;
+      --honey-deep: #856838;
+      --glow-ivory: #fffdf9;
+      --gold-border: rgba(180, 147, 90, 0.28);
+
+      --font-names: 'CustomNamesFont5', 'Amiri', serif;
+      --font-serif-ar: 'Amiri', serif;
+      --font-sans-ar: 'IBM Plex Sans Arabic', sans-serif;
+      --font-en: 'Cinzel', serif;
+      --font-en-italic: 'Cormorant Garamond', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      font-size-adjust: none;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-linen);
+      display: flex;
+      justify-content: center;
+      font-family: var(--font-sans-ar);
+      font-size: 16px;
+      line-height: 1.5;
+      font-weight: 400;
+      color: var(--espresso-ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .mobile-frame {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      background: linear-gradient(180deg, #faf8f4 0%, #f1ede4 55%, #e5dfd3 100%);
+      box-shadow: 0 0 60px rgba(50, 58, 44, 0.14);
+    }
+
+    .luxury-canvas {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      will-change: transform;
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      height: 100dvh;
+      background-image:
+        linear-gradient(180deg, rgba(250, 248, 244, 0.88) 0%, rgba(242, 238, 229, 0.86) 55%, rgba(231, 225, 214, 0.92) 100%),
+        url('1.jpg');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #shimmer-canvas {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      will-change: transform;
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .auto-scroll-pill {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top));
+      left: 16px;
+      z-index: 900;
+      background: rgba(254, 252, 248, 0.96);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-family: var(--font-sans-ar);
+      font-size: 12.5px;
+      line-height: 1.3;
+      color: var(--espresso-ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(50, 58, 44, 0.08);
+      transition: opacity 0.3s ease;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .auto-scroll-pill i {
+      color: var(--honey-gold);
+    }
+
+    .auto-scroll-pill.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* =========================================================
+       شاشة الفيديو الافتتاحية مع صورة البداية رقم 7 (للسرعة على Safari)
+       ========================================================= */
+    #video-intro-screen {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 9999;
+      background-color: #f6f3ec;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      cursor: pointer;
+      transition: opacity 0.24s ease;
+    }
+
+    #video-intro-screen.fast-hiding {
+      opacity: 0;
+    }
+
+    .intro-poster-cover {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
+
+    .intro-poster-cover.hidden-cover {
+      opacity: 0;
+    }
+
+    #intro-seal-video {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      pointer-events: none;
+    }
+
+    .tap-to-open-label {
+      position: absolute;
+      bottom: 34%;
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-en);
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: 4.5px;
+      color: #5c5749;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+      text-shadow: 0 1px 14px rgba(255, 253, 249, 0.95);
+      animation: tapClassBreathe 3.2s infinite ease-in-out;
+      will-change: transform, opacity, letter-spacing;
+    }
+
+    .tap-to-open-label::before,
+    .tap-to-open-label::after {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(180, 147, 90, 0.65));
+      transition: width 0.28s ease, opacity 0.28s ease;
+    }
+
+    .tap-to-open-label::after {
+      background: linear-gradient(90deg, rgba(180, 147, 90, 0.65), transparent);
+    }
+
+    .tap-to-open-label.dissolving {
+      animation: tapSoftFade 0.28s ease forwards;
+    }
+
+    .tap-to-open-label.dissolving::before,
+    .tap-to-open-label.dissolving::after {
+      width: 28px;
+      opacity: 0;
+    }
+
+    @keyframes tapSoftFade {
+      0% {
+        opacity: 1;
+        letter-spacing: 4.5px;
+        transform: translate3d(-50%, 0, 0);
+      }
+      100% {
+        opacity: 0;
+        letter-spacing: 5.5px;
+        transform: translate3d(-50%, -4px, 0);
+      }
+    }
+
+    @keyframes tapClassBreathe {
+      0%, 100% {
+        opacity: 0.55;
+        letter-spacing: 4.3px;
+      }
+      50% {
+        opacity: 0.95;
+        letter-spacing: 4.9px;
+      }
+    }
+
+    /* طبقة الانتقال الأبيض السريعة والناعمة */
+    #white-transition-veil {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      height: 100dvh;
+      background: #ffffff;
+      z-index: 10005;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #white-transition-veil.active {
+      opacity: 1;
+    }
+
+    /* =========================================================
+       الشاشة الأولى (الخلفية رقم 1 + الطبقات الكاملة 5 و 6 بظهور حريري راقٍ)
+       ========================================================= */
+    .hero-full-screen {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 560px;
+      position: relative;
+      z-index: 2;
+      background: url('1.jpg') center center / cover no-repeat;
+      overflow: hidden;
+    }
+
+    .hero-full-screen::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 90px;
+      background: linear-gradient(to bottom, transparent, rgba(242, 238, 229, 0.94));
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .hero-full-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      filter: blur(5px);
+      transform: translate3d(0, 8px, 0) scale(0.988);
+      will-change: opacity, transform, filter;
+      transition:
+        opacity 1.25s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-full-layer.layer-5 {
+      z-index: 2;
+    }
+
+    .hero-full-layer.layer-6 {
+      z-index: 3;
+    }
+
+    .hero-full-layer.revealed {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .hero-full-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    .content-flow {
+      position: relative;
+      z-index: 3;
+      padding: 36px 22px 155px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+    }
+
+    .section-card {
+      background: var(--card-glass);
+      border: 1px solid var(--gold-border);
+      border-radius: 28px;
+      padding: 52px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow:
+        0 12px 30px rgba(50, 58, 44, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      text-align: center;
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+      will-change: transform, opacity;
+      transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.25, 1), opacity 0.75s ease;
+      position: relative;
+    }
+
+    .section-card.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* بطاقة الدعوة الرسمية - متناسقة ومثبتة الأحجام بين الهواتف */
+    .official-invite-card {
+      padding: 44px 12px 46px 12px;
+      gap: 0;
+    }
+
+    .bismillah-img-wrap {
+      width: 210px;
+      max-width: 70%;
+      margin: 0 auto 14px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .bismillah-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: sepia(0.35) brightness(0.95);
+    }
+
+    .invite-honor-line {
+      font-family: var(--font-sans-ar);
+      font-size: 13.5px;
+      line-height: 1.65;
+      font-weight: 400;
+      color: var(--taupe-soft);
+      letter-spacing: 0.2px;
+      margin-bottom: 10px;
+    }
+
+    .invite-fathers-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      font-family: var(--font-serif-ar);
+      font-size: 14px;
+      line-height: 1.6;
+      font-weight: 700;
+      color: var(--espresso-ink);
+      margin-bottom: 12px;
+      white-space: nowrap;
+    }
+
+    .invite-fathers-line .amp {
+      color: var(--honey-gold);
+      font-family: var(--font-en-italic);
+      font-style: italic;
+      font-size: 13.5px;
+      line-height: 1.2;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .invite-request-line {
+      font-family: var(--font-sans-ar);
+      font-size: 13px;
+      line-height: 1.75;
+      font-weight: 300;
+      color: var(--taupe-soft);
+      margin-bottom: 20px;
+    }
+
+    .invite-names-img-wrap {
+      width: 196px;
+      max-width: 66%;
+      margin: 2px auto 24px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .invite-names-img-wrap img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .invite-closing-line {
+      font-family: var(--font-sans-ar);
+      font-size: 13px;
+      line-height: 1.7;
+      font-weight: 400;
+      color: var(--taupe-soft);
+      letter-spacing: 0.2px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(180, 147, 90, 0.24);
+      width: 84%;
+    }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: -10px 0;
+    }
+
+    .section-divider .line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to left, rgba(180, 147, 90, 0.36), transparent);
+    }
+
+    .section-divider .line.right {
+      background: linear-gradient(to right, rgba(180, 147, 90, 0.36), transparent);
+    }
+
+    .section-divider .heart-icon {
+      color: var(--honey-gold);
+      font-size: 15px;
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    .section-clean-title {
+      font-family: var(--font-sans-ar);
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--espresso-ink);
+      font-weight: 500;
+      margin-bottom: 28px;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .section-clean-title::before,
+    .section-clean-title::after {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--honey-gold));
+    }
+    .section-clean-title::after {
+      background: linear-gradient(90deg, var(--honey-gold), transparent);
+    }
+
+    .compact-location-section {
+      padding: 52px 24px;
+      gap: 24px;
+    }
+
+    .location-info-clean {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .location-venue {
+      font-family: var(--font-serif-ar);
+      font-size: 25px;
+      line-height: 1.4;
+      color: var(--espresso-ink);
+      font-weight: 700;
+    }
+
+    .location-sub {
+      font-family: var(--font-sans-ar);
+      font-size: 14.5px;
+      line-height: 1.6;
+      font-weight: 300;
+      color: var(--taupe-soft);
+    }
+
+    .save-date-btn-lux {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(254, 252, 248, 0.95);
+      border: 1px solid var(--gold-border);
+      color: var(--honey-deep);
+      padding: 9px 22px;
+      min-width: 224px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      font-family: var(--font-sans-ar);
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(50, 58, 44, 0.05);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      margin-top: 2px;
+    }
+
+    .save-date-btn-lux i {
+      color: var(--honey-gold);
+      font-size: 14.5px;
+    }
+
+    .save-date-btn-lux:active {
+      background: #ffffff;
+      transform: scale(0.98);
+    }
+
+    .mini-calendar-card {
+      width: 214px;
+      margin: 4px auto;
+      background: linear-gradient(180deg, #ffffff 0%, #faf6ee 100%);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(50, 58, 44, 0.08), 0 0 0 1px var(--gold-border);
+      color: var(--espresso-ink);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mini-cal-header {
+      background: linear-gradient(135deg, #6e7f63, #4c5c43);
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-en);
+      font-size: 11.5px;
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+    }
+
+    .mini-cal-body {
+      padding: 16px 14px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .mini-cal-number-box {
+      height: 68px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .mini-cal-day-num {
+      font-family: var(--font-en);
+      font-size: 60px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--espresso-ink);
+      display: inline-block;
+      transition: transform 0.25s ease;
+    }
+
+    .mini-cal-divider {
+      width: 44px;
+      height: 1px;
+      background: rgba(180, 147, 90, 0.3);
+      margin: 2px 0;
+    }
+
+    .mini-cal-footer {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      color: var(--honey-deep);
+      font-family: var(--font-en);
+      line-height: 1.2;
+    }
+
+    .mini-cal-time {
+      font-family: var(--font-en);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--taupe-soft);
+      line-height: 1.3;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .countdown-title {
+      font-family: var(--font-sans-ar);
+      font-size: 15.5px;
+      line-height: 1.5;
+      color: var(--espresso-ink);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .countdown-boxes {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      direction: ltr;
+    }
+
+    .count-unit {
+      background: #ffffff;
+      border: 1.5px solid var(--gold-border);
+      border-radius: 14px;
+      width: 66px;
+      padding: 12px 0;
+      box-shadow: 0 5px 15px rgba(50, 58, 44, 0.06);
+    }
+
+    .count-num {
+      font-family: var(--font-en);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--honey-deep);
+      line-height: 1.1;
+    }
+
+    .count-lbl {
+      font-family: var(--font-sans-ar);
+      font-size: 12px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--espresso-ink);
+      margin-top: 4px;
+    }
+
+    .timeline-container {
+      position: relative;
+      margin: 10px auto 6px auto;
+      width: 100%;
+      max-width: 315px;
+    }
+
+    .timeline-track {
+      position: absolute;
+      left: 50%;
+      top: 14px;
+      bottom: 14px;
+      width: 1.5px;
+      background: rgba(180, 147, 90, 0.26);
+      transform: translateX(-50%);
+    }
+
+    .timeline-progress {
+      position: absolute;
+      left: 50%;
+      top: 14px;
+      bottom: 14px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--honey-gold), var(--espresso-ink));
+      transform: translate3d(-50%, 0, 0) scaleY(0);
+      transform-origin: top center;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+
+    .traveling-bead {
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--honey-gold);
+      box-shadow: 0 0 8px rgba(180, 147, 90, 0.45);
+      transform: translate3d(-50%, 0, 0);
+      will-change: transform;
+      backface-visibility: hidden;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .tl-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 34px;
+      z-index: 2;
+      opacity: 0.5;
+      transform: scale(0.98);
+      transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1), transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .tl-row:last-child { margin-bottom: 0; }
+
+    .tl-row.active {
+      opacity: 1;
+      transform: scale(1.02);
+    }
+
+    .tl-time {
+      width: 44%;
+      text-align: left;
+      font-size: 17px;
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--taupe-soft);
+      direction: ltr;
+      font-family: var(--font-en);
+      transition: color 0.3s ease;
+    }
+
+    .tl-row.active .tl-time { color: var(--honey-deep); }
+
+    .tl-static-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(180, 147, 90, 0.35);
+      border: 2px solid #ffffff;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .tl-row.active .tl-static-dot {
+      background: var(--honey-gold);
+      transform: scale(1.35);
+    }
+
+    .tl-text {
+      width: 44%;
+      text-align: right;
+      font-family: var(--font-sans-ar);
+      font-size: 15px;
+      line-height: 1.45;
+      font-weight: 600;
+      color: var(--espresso-ink);
+    }
+
+    .party-details-card-minimal {
+      padding: 48px 24px;
+      gap: 16px;
+    }
+
+    .rsvp-simple-card,
+    .rsvp-free-btn-wrap {
+      width: 100%;
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+      transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.25, 1), opacity 0.65s ease;
+    }
+
+    .section-card.visible .rsvp-simple-card {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition-delay: 0.14s;
+    }
+
+    .section-card.visible .rsvp-free-btn-wrap {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition-delay: 0.26s;
+    }
+
+    .rsvp-simple-card {
+      background: #ffffff;
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(50, 58, 44, 0.04);
+    }
+
+    .clean-simple-text {
+      font-family: var(--font-sans-ar);
+      font-size: 15px;
+      color: var(--espresso-ink);
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    .rsvp-free-btn-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .rsvp-simple-btn-clean {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #6e7f63 0%, #4c5c43 100%);
+      border: 1px solid rgba(255, 253, 249, 0.45);
+      color: #ffffff;
+      padding: 14px 36px;
+      border-radius: 18px;
+      font-size: 15.5px;
+      line-height: 1.4;
+      font-family: var(--font-sans-ar);
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(76, 92, 67, 0.25);
+      width: 100%;
+      max-width: 245px;
+      transition: transform 0.2s ease;
+      position: relative;
+      z-index: 10;
+    }
+
+    .rsvp-simple-btn-clean i {
+      color: var(--glow-ivory);
+    }
+
+    .rsvp-simple-btn-clean:active {
+      transform: scale(0.97);
+    }
+
+    .closing-card-lux {
+      padding: 52px 26px 38px 26px;
+      gap: 14px;
+    }
+
+    .closing-text-wrap {
+      font-family: var(--font-sans-ar);
+      font-size: 15px;
+      color: var(--taupe-soft);
+      line-height: 1.9;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .closing-text-wrap .closing-heart {
+      color: var(--honey-gold);
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .closing-names-img-wrap {
+      width: 168px;
+      max-width: 62%;
+      margin: 8px auto 4px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .closing-names-img-wrap img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .wedding-date-closing {
+      font-family: var(--font-en);
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--taupe-soft);
+      letter-spacing: 2px;
+      font-weight: 600;
+      width: 100%;
+      text-align: center;
+      margin-top: 2px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .creator-credit {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(180, 147, 90, 0.22);
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .creator-link {
+      color: var(--taupe-soft);
+      text-decoration: none;
+      font-family: var(--font-en);
+      font-size: 13.5px;
+      line-height: 1.4;
+      letter-spacing: 3px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.3s ease;
+    }
+
+    .creator-link i {
+      color: var(--honey-gold);
+      font-size: 14px;
+    }
+
+    .creator-link:hover {
+      color: var(--espresso-ink);
+    }
+
+    #rsvp-page {
+      position: fixed;
+      inset: 0;
+      background: rgba(236, 231, 222, 0.96);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 100%, 0);
+      will-change: transform, opacity;
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease;
+      overflow-y: auto;
+    }
+
+    #rsvp-page.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .rsvp-card-full {
+      width: 100%;
+      max-width: 380px;
+      background: #fffdf9;
+      border: 1px solid var(--gold-border);
+      border-radius: 28px;
+      padding: 40px 24px;
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(50, 58, 44, 0.14);
+      position: relative;
+    }
+
+    .rsvp-close-btn {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      width: 36px;
+      height: 36px;
+      background: var(--bg-warm-cream);
+      border: 1px solid var(--gold-border);
+      border-radius: 50%;
+      color: var(--espresso-ink);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rsvp-title-page {
+      font-family: var(--font-sans-ar);
+      font-size: 21px;
+      line-height: 1.4;
+      color: var(--espresso-ink);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .rsvp-input {
+      width: 100%;
+      background: var(--bg-warm-cream);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      color: var(--espresso-ink);
+      font-family: var(--font-sans-ar);
+      font-size: 14.5px;
+      line-height: 1.5;
+      font-weight: 400;
+      margin-top: 14px;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .rsvp-input:focus {
+      border-color: var(--honey-gold);
+      background: #ffffff;
+    }
+
+    .rsvp-input::placeholder {
+      color: var(--taupe-soft);
+      opacity: 0.75;
+      font-weight: 300;
+    }
+
+    .rsvp-choice-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      font-family: var(--font-sans-ar);
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 500;
+      margin-top: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .rsvp-accept {
+      background: linear-gradient(135deg, #6e7f63 0%, #4c5c43 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 253, 249, 0.45);
+      box-shadow: 0 8px 20px rgba(76, 92, 67, 0.24);
+    }
+
+    .rsvp-decline {
+      background: var(--bg-warm-cream);
+      color: var(--taupe-soft);
+      border: 1px solid var(--gold-border);
+      font-weight: 400;
+    }
+
+    .glass-bottom-bar {
+      position: fixed;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      will-change: transform;
+      width: calc(100% - 32px);
+      max-width: 412px;
+      background: rgba(254, 252, 248, 0.96);
+      border: 1px solid var(--gold-border);
+      border-radius: 30px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 12px;
+      z-index: 990;
+      box-shadow: 0 10px 28px rgba(50, 58, 44, 0.1);
+    }
+
+    .bar-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--espresso-ink);
+      text-decoration: none;
+      font-family: var(--font-sans-ar);
+      font-size: 11.5px;
+      line-height: 1.3;
+      font-weight: 400;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 14px;
+      transition: transform 0.15s ease;
+      position: relative;
+      z-index: 10;
+    }
+
+    .bar-item:active {
+      transform: scale(0.95);
+      background: rgba(180, 147, 90, 0.12);
+    }
+
+    .bar-item i {
+      font-size: 18px;
+      color: var(--honey-gold);
+      pointer-events: none;
+    }
+
+    .bar-item span {
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mobile-frame">
+
+    <div class="auto-scroll-pill" id="autoScrollBtn" onclick="toggleAutoScroll()">
+      <i class="fa-solid fa-play" id="scrollBtnIcon"></i>
+      <span id="scrollBtnText">تمرير تلقائي</span>
+    </div>
+
+    <div class="luxury-canvas"></div>
+    <canvas id="shimmer-canvas"></canvas>
+
+    <!-- طبقة الانتقال الأبيض السريعة والناعمة -->
+    <div id="white-transition-veil"></div>
+
+    <!-- شاشة الفيديو الافتتاحية مع صورة البداية رقم 7 -->
+    <div id="video-intro-screen" onclick="startVideoIntro()">
+      <img id="intro-poster-cover" src="7.jpg" alt="بداية الدعوة" class="intro-poster-cover">
+      <video id="intro-seal-video" src="intro.mp4" poster="7.jpg" playsinline webkit-playsinline muted preload="metadata"></video>
+      <div class="tap-to-open-label" id="tapToOpenLabel">TAP TO OPEN</div>
+    </div>
+
+    <!-- القسم 1: الشاشة الأولى (خلفية رقم 1 + طبقات الصور 5 و 6 بنفس المقاس) -->
+    <header class="hero-full-screen">
+      <!-- أولاً: الأحرف (ملف 5) بنفس مقاس الخلفية -->
+      <div class="hero-full-layer layer-5" id="heroInitialsWrap">
+        <img src="5.png" alt="أحرف العروسين" id="heroInitialsImg">
+      </div>
+      <!-- ثانياً: الأسماء والتواريخ (ملف 6) بنفس مقاس الخلفية -->
+      <div class="hero-full-layer layer-6" id="heroNamesDatesWrap">
+        <img src="6.png" alt="عمر وميار - التاريخ" id="heroNamesDatesImg">
+      </div>
+    </header>
+
+    <main class="content-flow">
+
+      <!-- القسم 2: بطاقة الدعوة -->
+      <section class="section-card official-invite-card">
+
+        <div class="bismillah-img-wrap">
+          <img src="4.png" alt="بسم الله الرحمن الرحيم" onerror="this.onerror=null; this.src='4.jpg';">
+        </div>
+
+        <div class="invite-honor-line">بكلّ حبٍّ وسرور، يتشــرف</div>
+
+        <div class="invite-fathers-line">
+          <span>الحاج لؤي محمود عادي</span>
+          <span class="amp">&amp;</span>
+          <span>المهندس رائد حسن الرطروط</span>
+        </div>
+
+        <div class="invite-request-line">
+          بدعوتكم لمشاركتنا فرحة العمر وحضور حفل زفاف ولديهما
+        </div>
+
+        <div class="invite-names-img-wrap">
+          <img src="3.png" alt="عمر وميار" class="couple-names-img">
+        </div>
+
+        <div class="invite-closing-line">
+          حضوركم تشريفٌ لنا، وبكم تكتمل بهجة ليلتنا
+        </div>
+      </section>
+
+      <div class="section-divider">
+        <div class="line"></div>
+        <div class="heart-icon">♡</div>
+        <div class="line right"></div>
+      </div>
+
+      <!-- القسم 3: الموعد والمكان -->
+      <section class="section-card compact-location-section" id="calendarSection">
+        <div class="section-clean-title">الموعد والمكان</div>
+
+        <div class="location-info-clean">
+          <div class="location-venue">قصر اليوسفي</div>
+          <div class="location-sub">عمان - الجبيهة</div>
+          <a href="https://share.google/Lp7herqB7FNM1MHIQ" target="_blank" class="save-date-btn-lux" style="margin-top: 10px;">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>فتح موقع القاعة على الخريطة</span>
+          </a>
+          <button type="button" class="save-date-btn-lux" onclick="openNativeCalendar()" style="margin-top: 6px; cursor: pointer;">
+            <i class="fa-regular fa-calendar-check"></i>
+            <span>احفظ موعد الزفاف في التقويم</span>
+          </button>
+        </div>
+
+        <div class="mini-calendar-card" style="margin-top: 8px;">
+          <div class="mini-cal-header">
+            <span>SAT</span>
+            <span>DECEMBER</span>
+            <span>2026</span>
+          </div>
+          <div class="mini-cal-body">
+            <div class="mini-cal-number-box">
+              <div class="mini-cal-day-num" id="rollingDate">--</div>
+            </div>
+            <div class="mini-cal-divider"></div>
+            <div class="mini-cal-footer">SATURDAY</div>
+            <div class="mini-cal-time">8:00 - 11:00 PM</div>
+          </div>
+        </div>
+
+        <div class="countdown-title">العد التنازلي لليلة العمر</div>
+        <div class="countdown-boxes">
+          <div class="count-unit">
+            <div class="count-num" id="days">--</div>
+            <div class="count-lbl">أيام</div>
+          </div>
+          <div class="count-unit">
+            <div class="count-num" id="hours">--</div>
+            <div class="count-lbl">ساعات</div>
+          </div>
+          <div class="count-unit">
+            <div class="count-num" id="minutes">--</div>
+            <div class="count-lbl">دقائق</div>
+          </div>
+          <div class="count-unit">
+            <div class="count-num" id="seconds">--</div>
+            <div class="count-lbl">ثواني</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider">
+        <div class="line"></div>
+        <div class="heart-icon">♡</div>
+        <div class="line right"></div>
+      </div>
+
+      <!-- القسم 4: برنامج الحفل -->
+      <section class="section-card" id="timelineSection">
+        <div class="section-clean-title">برنامج الحفل</div>
+
+        <div class="timeline-container" id="timelineBox">
+          <div class="timeline-track"></div>
+          <div class="timeline-progress" id="timelineProgress"></div>
+          <div class="traveling-bead" id="travelingBead"></div>
+
+          <div class="tl-row" data-index="0">
+            <div class="tl-time">8:00 PM</div>
+            <div class="tl-static-dot"></div>
+            <div class="tl-text">الوصول والترحيب</div>
+          </div>
+
+          <div class="tl-row" data-index="1">
+            <div class="tl-time">8:30 PM</div>
+            <div class="tl-static-dot"></div>
+            <div class="tl-text">الزفة ودخول العروسين</div>
+          </div>
+
+          <div class="tl-row" data-index="2">
+            <div class="tl-time">9:30 PM</div>
+            <div class="tl-static-dot"></div>
+            <div class="tl-text">تناول العشاء</div>
+          </div>
+
+          <div class="tl-row" data-index="3">
+            <div class="tl-time">10:15 PM</div>
+            <div class="tl-static-dot"></div>
+            <div class="tl-text">الاحتفال والتصوير</div>
+          </div>
+
+          <div class="tl-row" data-index="4">
+            <div class="tl-time">11:00 PM</div>
+            <div class="tl-static-dot"></div>
+            <div class="tl-text">وداع الضيوف</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider">
+        <div class="line"></div>
+        <div class="heart-icon">♡</div>
+        <div class="line right"></div>
+      </div>
+
+      <!-- القسم 5: تفاصيل الحفل -->
+      <section class="section-card party-details-card-minimal">
+        <div class="section-clean-title">تفاصيل الحفل</div>
+
+        <div class="rsvp-simple-card">
+          <div class="clean-simple-text">
+            نرجو تأكيد الحضور الكريم
+          </div>
+        </div>
+
+        <div class="rsvp-free-btn-wrap">
+          <button type="button" class="rsvp-simple-btn-clean" onclick="openRSVP()">
+            <i class="fa-regular fa-circle-check"></i>
+            <span>تأكيد الحضور</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="section-divider">
+        <div class="line"></div>
+        <div class="heart-icon">♡</div>
+        <div class="line right"></div>
+      </div>
+
+      <!-- القسم 6: الختام -->
+      <section class="section-card closing-card-lux">
+        <div class="closing-text-wrap">
+          <span>أهلاً بكم في ليلتنا، وبكم تحلو وتكتمل مسراتنا</span>
+          <span class="closing-heart">♡</span>
+        </div>
+
+        <div class="closing-names-img-wrap">
+          <img src="3.png" alt="عمر وميار" class="couple-names-img">
+        </div>
+        <div class="wedding-date-closing">26.12.2026</div>
+
+        <div class="creator-credit">
+          <a href="https://instagram.com/lumea_.digital" target="_blank" class="creator-link">
+            <span>MADE BY LUMEA</span>
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- شريط الملاحة السفلي -->
+    <nav class="glass-bottom-bar">
+      <div class="bar-item" onclick="openRSVP()">
+        <i class="fa-regular fa-circle-check"></i>
+        <span>تأكيد الحضور</span>
+      </div>
+
+      <a href="https://share.google/Lp7herqB7FNM1MHIQ" target="_blank" class="bar-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>الموقع</span>
+      </a>
+
+      <div class="bar-item" onclick="togglePlayMusic()">
+        <i class="fa-solid fa-music" id="music-btn-icon"></i>
+        <span>الموسيقى</span>
+      </div>
+
+      <div class="bar-item" onclick="openNativeCalendar()">
+        <i class="fa-regular fa-calendar-check"></i>
+        <span>التقويم</span>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- نافذة تأكيد الحضور -->
+  <div id="rsvp-page">
+    <div class="rsvp-card-full">
+      <button type="button" class="rsvp-close-btn" onclick="closeRSVP()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="rsvp-title-page">تأكيد الحضور</div>
+      <p style="font-size: 14.5px; font-weight: 300; color: var(--taupe-soft); margin-bottom: 8px;">يسعدنا حضوركم ومشاركتنا فرحتنا 🤍</p>
+
+      <input type="text" id="guestName" class="rsvp-input" placeholder="الاسم الكريم">
+      <input type="number" id="guestCount" class="rsvp-input" placeholder="عدد الحضور (مثلاً: 1 أو 2)" min="1" max="10">
+      <textarea id="guestWishes" class="rsvp-input" rows="3" placeholder="رسالة لطيفة أو مباركة للعروسين 🤍..."></textarea>
+
+      <button type="button" class="rsvp-choice-btn rsvp-accept" onclick="submitRSVP(true)">
+        <i class="fa-solid fa-heart"></i>
+        <span>سأحضر بإذن الله</span>
+      </button>
+
+      <button type="button" class="rsvp-choice-btn rsvp-decline" onclick="submitRSVP(false)">
+        <span>لن أتمكن من الحضور</span>
+      </button>
+    </div>
+  </div>
+
+  <audio id="wedding-audio" loop preload="auto">
+    <source id="audio-source" src="music.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
+    /* تحميل تلقائي ذكي للصور والفيديو بأي امتداد متوفر */
+    (function resolveMediaAssets() {
+      const heroEl = document.querySelector('.hero-full-screen');
+      const canvasEl = document.querySelector('.luxury-canvas');
+      const nameImages = document.querySelectorAll('.couple-names-img');
+      const initialsImg = document.getElementById('heroInitialsImg');
+      const namesDatesImg = document.getElementById('heroNamesDatesImg');
+      const posterCover = document.getElementById('intro-poster-cover');
+      const introVideo = document.getElementById('intro-seal-video');
+
+      function findFirstAvailable(prefix, extensions, callback) {
+        let index = 0;
+        function tryNext() {
+          if (index >= extensions.length) return;
+          const candidate = `${prefix}.${extensions[index]}`;
+          const tester = new Image();
+          tester.onload = () => callback(candidate);
+          tester.onerror = () => {
+            index++;
+            tryNext();
+          };
+          tester.src = `${candidate}?t=${Date.now()}`;
+        }
+        tryNext();
+      }
+
+      /* صورة البداية رقم 7 للفيديو (تظهر فوراً على Safari) */
+      findFirstAvailable('7', ['jpg', 'jpeg', 'png', 'webp', 'avif', 'JPG', 'JPEG', 'PNG', 'WEBP'], (foundUrl) => {
+        if (posterCover) {
+          posterCover.src = foundUrl;
+        }
+        if (introVideo) {
+          introVideo.setAttribute('poster', foundUrl);
+        }
+      });
+
+      /* الخلفية رقم 1 للشاشة الرئيسية والخلفية العامة */
+      findFirstAvailable('1', ['jpg', 'jpeg', 'png', 'webp', 'avif', 'JPG', 'JPEG', 'PNG', 'WEBP'], (foundUrl) => {
+        if (heroEl) {
+          heroEl.style.backgroundImage = `url('${foundUrl}')`;
+        }
+        if (canvasEl) {
+          canvasEl.style.backgroundImage = `linear-gradient(180deg, rgba(250, 248, 244, 0.88) 0%, rgba(242, 238, 229, 0.86) 55%, rgba(231, 225, 214, 0.92) 100%), url('${foundUrl}')`;
+        }
+      });
+
+      /* ملف رقم 5: الأحرف (نفس مقاس الخلفية) */
+      findFirstAvailable('5', ['png', 'webp', 'svg', 'PNG', 'WEBP', 'jpg', 'jpeg'], (foundUrl) => {
+        if (initialsImg) {
+          initialsImg.src = foundUrl;
+        }
+      });
+
+      /* ملف رقم 6: الأسماء والتواريخ (نفس مقاس الخلفية) */
+      findFirstAvailable('6', ['png', 'webp', 'svg', 'PNG', 'WEBP', 'jpg', 'jpeg'], (foundUrl) => {
+        if (namesDatesImg) {
+          namesDatesImg.src = foundUrl;
+        }
+      });
+
+      findFirstAvailable('3', ['png', 'webp', 'svg', 'PNG', 'WEBP', 'jpg', 'jpeg'], (foundUrl) => {
+        nameImages.forEach((img) => {
+          img.src = foundUrl;
+        });
+        if (namesDatesImg && namesDatesImg.getAttribute('src') === '6.png') {
+          namesDatesImg.onerror = () => {
+            namesDatesImg.src = foundUrl;
+          };
+        }
+      });
+
+      /* البحث عن ملف الفيديو الافتتاحي وتثبيت أول إطار له */
+      if (introVideo) {
+        const videoCandidates = ['intro.mp4', '1.mp4', 'video.mp4', 'seal.mp4', 'intro.mov'];
+        let vIdx = 0;
+
+        function tryNextVideo() {
+          if (vIdx >= videoCandidates.length) return;
+          introVideo.src = videoCandidates[vIdx];
+          introVideo.load();
+        }
+
+        introVideo.addEventListener('error', () => {
+          vIdx++;
+          tryNextVideo();
+        });
+
+        introVideo.addEventListener('loadedmetadata', () => {
+          try {
+            introVideo.currentTime = 0.01;
+          } catch (e) {}
+        }, { once: true });
+      }
+    })();
+
+    const videoIntroScreen = document.getElementById('video-intro-screen');
+    const tapToOpenLabel = document.getElementById('tapToOpenLabel');
+    const posterCover = document.getElementById('intro-poster-cover');
+    const introSealVideo = document.getElementById('intro-seal-video');
+    const whiteTransitionVeil = document.getElementById('white-transition-veil');
+    const heroInitialsWrap = document.getElementById('heroInitialsWrap');
+    const heroNamesDatesWrap = document.getElementById('heroNamesDatesWrap');
+
+    const audioTrack = document.getElementById('wedding-audio');
+    const musicIcon = document.getElementById('music-btn-icon');
+    let isPlaying = false;
+    let hasOpened = false;
+
+    function startVideoIntro() {
+      if (hasOpened) return;
+      hasOpened = true;
+
+      if (tapToOpenLabel) {
+        tapToOpenLabel.classList.add('dissolving');
+      }
+      videoIntroScreen.classList.add('playing');
+
+      window.scrollTo(0, 0);
+
+      /* تشغيل الموسيقى فور الضغط */
+      audioTrack.play().then(() => {
+        isPlaying = true;
+        musicIcon.classList.remove('fa-music');
+        musicIcon.classList.add('fa-pause');
+      }).catch(() => {});
+
+      /* تأخير قصير 300ms ثم يبدأ الفيديو لمدة 1350ms ليكون الفتح والاختفاء أسرع */
+      const startDelay = 300;
+      const videoPlayDuration = 1350;
+
+      setTimeout(() => {
+        if (posterCover) {
+          posterCover.classList.add('hidden-cover');
+        }
+        if (introSealVideo) {
+          if (introSealVideo.duration && isFinite(introSealVideo.duration) && introSealVideo.duration > 0) {
+            introSealVideo.playbackRate = Math.max(0.5, Math.min(4.0, introSealVideo.duration / (videoPlayDuration / 1000)));
+          }
+          introSealVideo.play().catch(() => {});
+        }
+      }, startDelay);
+
+      /* البياض يظهر قبل نهاية الفيديو بقليل (عند 1050ms من بدء الفيديو) */
+      setTimeout(() => {
+        whiteTransitionVeil.classList.add('active');
+        videoIntroScreen.classList.add('fast-hiding');
+      }, startDelay + 1050);
+
+      /* إخفاء شاشة الفيديو بسرعة وكشف الخلفية رقم 1 */
+      setTimeout(() => {
+        videoIntroScreen.style.display = 'none';
+        if (introSealVideo) {
+          introSealVideo.pause();
+        }
+        whiteTransitionVeil.classList.remove('active');
+      }, startDelay + 1350);
+
+      /* ظهور الصورة 5 (الأحرف) بتلاشٍ حريري أسرع */
+      setTimeout(() => {
+        if (heroInitialsWrap) {
+          heroInitialsWrap.classList.add('revealed');
+        }
+      }, startDelay + 1600);
+
+      /* ظهور الصورة 6 (الأسماء والتواريخ) بتلاشٍ حريري متدرج */
+      setTimeout(() => {
+        if (heroNamesDatesWrap) {
+          heroNamesDatesWrap.classList.add('revealed');
+        }
+      }, startDelay + 2100);
+
+      /* إظهار زر التمرير التلقائي وبدء النزول الهادئ */
+      setTimeout(() => {
+        document.getElementById('autoScrollBtn').classList.add('visible');
+        startAutoScroll();
+      }, startDelay + 3000);
+    }
+
+    function togglePlayMusic() {
+      if (!isPlaying) {
+        audioTrack.play().then(() => {
+          isPlaying = true;
+          musicIcon.classList.remove('fa-music');
+          musicIcon.classList.add('fa-pause');
+        }).catch(() => {});
+      } else {
+        audioTrack.pause();
+        isPlaying = false;
+        musicIcon.classList.remove('fa-pause');
+        musicIcon.classList.add('fa-music');
+      }
+    }
+
+    /* محرك التمرير السلس المعتمد على الإطارات الفائقة النعومة مع إيقاف فوري عند أي لمسة يدوية */
+    let autoScrollRaf = null;
+    let isAutoScrolling = false;
+    let lastScrollTime = 0;
+    let exactScrollY = 0;
+    const scrollPixelsPerSecond = 115;
+
+    function stepAutoScroll(timestamp) {
+      if (!isAutoScrolling) return;
+
+      if (!lastScrollTime) {
+        lastScrollTime = timestamp;
+        exactScrollY = window.scrollY;
+      }
+
+      const deltaTime = (timestamp - lastScrollTime) / 1000;
+      lastScrollTime = timestamp;
+
+      const safeDelta = Math.min(deltaTime, 0.05);
+      exactScrollY += scrollPixelsPerSecond * safeDelta;
+
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (exactScrollY >= maxScroll - 2) {
+        window.scrollTo(0, maxScroll);
+        stopAutoScroll();
+        return;
+      }
+
+      window.scrollTo(0, exactScrollY);
+      autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+    }
+
+    function startAutoScroll() {
+      if (isAutoScrolling) return;
+      isAutoScrolling = true;
+      lastScrollTime = 0;
+      exactScrollY = window.scrollY;
+      updateScrollButton(true);
+      autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+    }
+
+    function stopAutoScroll() {
+      if (!isAutoScrolling) return;
+      isAutoScrolling = false;
+      if (autoScrollRaf) {
+        cancelAnimationFrame(autoScrollRaf);
+        autoScrollRaf = null;
+      }
+      updateScrollButton(false);
+    }
+
+    function toggleAutoScroll() {
+      if (isAutoScrolling) {
+        stopAutoScroll();
+      } else {
+        startAutoScroll();
+      }
+    }
+
+    function updateScrollButton(active) {
+      const icon = document.getElementById('scrollBtnIcon');
+      const text = document.getElementById('scrollBtnText');
+      if (active) {
+        icon.className = 'fa-solid fa-pause';
+        text.textContent = 'إيقاف النزول';
+      } else {
+        icon.className = 'fa-solid fa-play';
+        text.textContent = 'تمرير تلقائي';
+      }
+    }
+
+    ['touchstart', 'touchmove', 'wheel', 'pointerdown'].forEach(evt => {
+      window.addEventListener(evt, (e) => {
+        if (!e.target.closest('#autoScrollBtn')) {
+          stopAutoScroll();
+        }
+      }, { passive: true });
+    });
+
+    let hasRolled = false;
+    function triggerDateRoll() {
+      if (hasRolled) return;
+      hasRolled = true;
+
+      const dateElem = document.getElementById('rollingDate');
+      const target = 26;
+      let current = 10;
+
+      const timer = setInterval(() => {
+        current++;
+        dateElem.textContent = current < 10 ? '0' + current : current;
+        if (current >= target) {
+          clearInterval(timer);
+          dateElem.textContent = '26';
+          dateElem.style.transform = 'scale(1.1)';
+          setTimeout(() => { dateElem.style.transform = 'scale(1)'; }, 200);
+        }
+      }, 45);
+    }
+
+    function openRSVP() {
+      stopAutoScroll();
+      document.getElementById('rsvp-page').classList.add('active');
+    }
+
+    function closeRSVP() {
+      document.getElementById('rsvp-page').classList.remove('active');
+    }
+
+    function submitRSVP(willAttend) {
+      const name = document.getElementById('guestName').value.trim();
+      const count = document.getElementById('guestCount').value.trim();
+      const wishes = document.getElementById('guestWishes').value.trim();
+
+      if (!name) {
+        alert('يرجى كتابة الاسم الكريم أولاً');
+        return;
+      }
+
+      const statusText = willAttend ? "سأحضر بإذن الله 🤍" : "أعتذر عن الحضور، مع أطيب التمنيات";
+      const targetPhone = "962779863541";
+
+      let messageContent =
+        `تأكيد حضور حفل زفاف عمر & ميار 🤍\n` +
+        `الاسم: ${name}\n` +
+        `الحالة: ${statusText}`;
+
+      if (willAttend && count) {
+        messageContent += `\nعدد الحضور: ${count}`;
+      }
+
+      if (wishes) {
+        messageContent += `\nرسالة للعروسين: ${wishes}`;
+      }
+
+      window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(messageContent)}`, '_blank');
+      closeRSVP();
+    }
+
+    const cards = document.querySelectorAll('.section-card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.id === 'calendarSection') {
+            triggerDateRoll();
+          }
+          if (entry.target.id === 'timelineSection') {
+            cacheTimelineMetrics();
+            updateTimelineMotion();
+          }
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    cards.forEach(card => observer.observe(card));
+
+    /* حركة انسيابية ودقيقة لخط برنامج الحفل والكرة */
+    const timelineBox = document.getElementById('timelineBox');
+    const timelineProgress = document.getElementById('timelineProgress');
+    const travelingBead = document.getElementById('travelingBead');
+    const tlRows = Array.from(document.querySelectorAll('.tl-row'));
+    let rowCenters = [];
+    let trackHeight = 0;
+    let currentProgress = 0;
+    let targetProgress = 0;
+    let isTimelineAnimating = false;
+
+    function cacheTimelineMetrics() {
+      if (!timelineBox) return;
+      const boxHeight = timelineBox.offsetHeight;
+      if (boxHeight <= 0) return;
+      trackHeight = Math.max(1, boxHeight - 28);
+      rowCenters = tlRows.map(row => row.offsetTop + (row.offsetHeight / 2) - 14);
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(cacheTimelineMetrics);
+    }
+    window.addEventListener('resize', cacheTimelineMetrics, { passive: true });
+    setTimeout(cacheTimelineMetrics, 300);
+
+    function animateTimelineFrame() {
+      if (!timelineBox) {
+        isTimelineAnimating = false;
+        return;
+      }
+
+      const diff = targetProgress - currentProgress;
+      if (Math.abs(diff) < 0.0005) {
+        currentProgress = targetProgress;
+        isTimelineAnimating = false;
+      } else {
+        currentProgress += diff * 0.22;
+        requestAnimationFrame(animateTimelineFrame);
+      }
+
+      const beadOffset = currentProgress * trackHeight;
+      travelingBead.style.transform = `translate3d(-50%, ${beadOffset.toFixed(2)}px, 0)`;
+      timelineProgress.style.transform = `translate3d(-50%, 0, 0) scaleY(${currentProgress.toFixed(4)})`;
+
+      for (let i = 0; i < tlRows.length; i++) {
+        if (rowCenters[i] <= beadOffset + 12) {
+          tlRows[i].classList.add('active');
+        } else {
+          tlRows[i].classList.remove('active');
+        }
+      }
+    }
+
+    function updateTimelineMotion() {
+      if (!timelineBox) return;
+      if (!trackHeight || rowCenters.length === 0) cacheTimelineMetrics();
+
+      const rect = timelineBox.getBoundingClientRect();
+      const viewportH = window.innerHeight;
+
+      if (rect.top <= viewportH && rect.bottom >= 0) {
+        const triggerY = viewportH * 0.56;
+        let rawProgress = (triggerY - (rect.top + 14)) / trackHeight;
+        targetProgress = Math.max(0, Math.min(1, rawProgress));
+
+        if (!isTimelineAnimating) {
+          isTimelineAnimating = true;
+          requestAnimationFrame(animateTimelineFrame);
+        }
+      }
+    }
+
+    window.addEventListener('scroll', updateTimelineMotion, { passive: true });
+    updateTimelineMotion();
+
+    const canvas = document.getElementById('shimmer-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = canvas.parentElement.clientHeight;
+    }
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    resizeCanvas();
+
+    class ShimmerDust {
+      constructor(isBurst = false, initialScatter = false) {
+        this.isBurst = isBurst;
+        this.initialScatter = initialScatter;
+        this.init();
+      }
+      init() {
+        const palette = ['#b4935a', '#d7be90', '#fffdf9', '#95a689'];
+        this.color = palette[Math.floor(Math.random() * palette.length)];
+
+        if (this.isBurst) {
+          this.x = canvas.width / 2;
+          this.y = canvas.height / 2;
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 4 + 1.3;
+          this.speedX = Math.cos(angle) * speed;
+          this.speedY = Math.sin(angle) * speed;
+          this.size = Math.random() * 2 + 1;
+          this.opacity = 0.92;
+        } else {
+          this.x = Math.random() * canvas.width;
+          this.y = this.initialScatter ? Math.random() * canvas.height : -10;
+          this.size = Math.random() * 1.9 + 0.8;
+          this.speedY = Math.random() * 0.45 + 0.18;
+          this.swayAmp = Math.random() * 0.45 + 0.15;
+          this.opacity = Math.random() * 0.48 + 0.2;
+          this.twinkle = Math.random() * Math.PI * 2;
+          this.twinkleSpeed = Math.random() * 0.028 + 0.012;
+        }
+      }
+      update() {
+        if (this.isBurst) {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          this.speedY += 0.022;
+          this.opacity -= 0.015;
+        } else {
+          this.twinkle += this.twinkleSpeed;
+          this.y += this.speedY;
+          this.x += Math.sin(this.twinkle) * this.swayAmp;
+
+          if (this.y > canvas.height + 10) {
+            this.y = -10;
+            this.x = Math.random() * canvas.width;
+          }
+        }
+      }
+      draw() {
+        if (this.opacity <= 0) return;
+        const currentOpacity = this.isBurst ? this.opacity : (Math.sin(this.twinkle) * 0.2 + this.opacity);
+        ctx.globalAlpha = Math.max(0, currentOpacity);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 36; i++) particles.push(new ShimmerDust(false, true));
+
+    function renderShimmer() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.update();
+        p.draw();
+        if (p.isBurst && p.opacity <= 0) {
+          particles.splice(i, 1);
+        }
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(renderShimmer);
+    }
+    renderShimmer();
+
+    const weddingDate = new Date('2026-12-26T20:00:00+03:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = weddingDate - now;
+
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('days').textContent = days;
+        document.getElementById('hours').textContent = hours;
+        document.getElementById('minutes').textContent = minutes;
+        document.getElementById('seconds').textContent = seconds;
+      } else {
+        document.querySelector('.countdown-boxes').innerHTML = "<div style='font-size: 16.5px; color: #856838;'>مرحباً بكم في ليلتنا الجميلة!</div>";
+      }
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    function openNativeCalendar() {
+      stopAutoScroll();
+
+      const title = encodeURIComponent('حفل زفاف عمر & ميار');
+      const details = encodeURIComponent('حفل زفاف عمر وميار - قصر اليوسفي - عمان الجبيهة (من الساعة 8:00 إلى 11:00 مساءً)');
+      const location = encodeURIComponent('قصر اليوسفي - عمان الجبيهة');
+      const dates = '20261226T170000Z/20261226T200000Z';
+      const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Lumea Digital//Wedding Invitation//AR',
+        'BEGIN:VEVENT',
+        'UID:omar-mayar-wedding-20261226@lumea.digital',
+        'DTSTAMP:20261210T150000Z',
+        'SUMMARY:حفل زفاف عمر & ميار',
+        'LOCATION:قصر اليوسفي - عمان الجبيهة',
+        'URL:https://share.google/Lp7herqB7FNM1MHIQ',
+        'DTSTART:20261226T170000Z',
+        'DTEND:20261226T200000Z',
+        'DESCRIPTION:حفل زفاف عمر وميار - قصر اليوسفي - عمان الجبيهة (من الساعة 8:00 إلى 11:00 مساءً)',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      if (isIOS) {
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.setAttribute('download', 'wedding-omar-mayar.ics');
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 1000);
+      } else {
+        window.open(gcalUrl, '_blank');
+      }
+    }
+  </script>
+</body>
+</html>
