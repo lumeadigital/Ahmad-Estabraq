@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>حفل زفاف عمر & ميار</title>
+  <title>حفل زفاف أحمد & استبرق</title>
 
   <link rel="icon" type="image/png" href="logo.png">
 
@@ -1196,7 +1196,7 @@
       </div>
       <!-- ثانياً: الأسماء والتواريخ (ملف 6) بنفس مقاس الخلفية -->
       <div class="hero-full-layer layer-6" id="heroNamesDatesWrap">
-        <img src="6.png" alt="عمر وميار - التاريخ" id="heroNamesDatesImg">
+        <img src="6.png" alt="أحمد واستبرق - التاريخ" id="heroNamesDatesImg">
       </div>
     </header>
 
@@ -1222,7 +1222,7 @@
         </div>
 
         <div class="invite-names-img-wrap">
-          <img src="3.png" alt="عمر وميار" class="couple-names-img">
+          <img src="3.png" alt="أحمد واستبرق" class="couple-names-img">
         </div>
 
         <div class="invite-closing-line">
@@ -1375,7 +1375,7 @@
         </div>
 
         <div class="closing-names-img-wrap">
-          <img src="3.png" alt="عمر وميار" class="couple-names-img">
+          <img src="3.png" alt="أحمد واستبرق" class="couple-names-img">
         </div>
         <div class="wedding-date-closing">26.12.2026</div>
 
@@ -1765,7 +1765,7 @@
       const targetPhone = "962779863541";
 
       let messageContent =
-        `تأكيد حضور حفل زفاف عمر & ميار 🤍\n` +
+        `تأكيد حضور حفل زفاف أحمد & استبرق 🤍\n` +
         `الاسم: ${name}\n` +
         `الحالة: ${statusText}`;
 
@@ -1987,8 +1987,8 @@
     function openNativeCalendar() {
       stopAutoScroll();
 
-      const title = encodeURIComponent('حفل زفاف عمر & ميار');
-      const details = encodeURIComponent('حفل زفاف عمر وميار - قصر اليوسفي - عمان الجبيهة (من الساعة 8:00 إلى 11:00 مساءً)');
+      const title = encodeURIComponent('حفل زفاف أحمد & استبرق');
+      const details = encodeURIComponent('حفل زفاف أحمد واستبرق - قصر اليوسفي - عمان الجبيهة (من الساعة 8:00 إلى 11:00 مساءً)');
       const location = encodeURIComponent('قصر اليوسفي - عمان الجبيهة');
       const dates = '20261226T170000Z/20261226T200000Z';
       const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
@@ -1998,14 +1998,14 @@
         'VERSION:2.0',
         'PRODID:-//Lumea Digital//Wedding Invitation//AR',
         'BEGIN:VEVENT',
-        'UID:omar-mayar-wedding-20261226@lumea.digital',
+        'UID:ahmad-istabraq-wedding-20261226@lumea.digital',
         'DTSTAMP:20261210T150000Z',
-        'SUMMARY:حفل زفاف عمر & ميار',
+        'SUMMARY:حفل زفاف أحمد & استبرق',
         'LOCATION:قصر اليوسفي - عمان الجبيهة',
         'URL:https://share.google/Lp7herqB7FNM1MHIQ',
         'DTSTART:20261226T170000Z',
         'DTEND:20261226T200000Z',
-        'DESCRIPTION:حفل زفاف عمر وميار - قصر اليوسفي - عمان الجبيهة (من الساعة 8:00 إلى 11:00 مساءً)',
+        'DESCRIPTION:حفل زفاف أحمد واستبرق - قصر اليوسفي - عمان الجبيهة (من الساعة 8:00 إلى 11:00 مساءً)',
         'END:VEVENT',
         'END:VCALENDAR'
       ].join('\r\n');
@@ -2017,7 +2017,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.setAttribute('download', 'wedding-omar-mayar.ics');
+        a.setAttribute('download', 'wedding-ahmad-istabraq.ics');
         document.body.appendChild(a);
         a.click();
         setTimeout(() => {
