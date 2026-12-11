@@ -151,7 +151,7 @@
     }
 
     /* =========================================================
-       شاشة الفيديو الافتتاحية مع صورة البداية رقم 7 (للسرعة على Safari)
+       شاشة الفيديو الافتتاحية مع صورة البداية 7.jpg (للسرعة على Safari)
        ========================================================= */
     #video-intro-screen {
       position: fixed;
@@ -295,7 +295,7 @@
     }
 
     /* =========================================================
-       الشاشة الأولى (الخلفية رقم 1 + الطبقات الكاملة 5 و 6 بظهور حريري راقٍ)
+       الشاشة الأولى (الخلفية 1.jpg + الطبقات الكاملة 5.png و 6.png بظهور حريري راقٍ)
        ========================================================= */
     .hero-full-screen {
       width: 100%;
@@ -392,7 +392,6 @@
       transform: translate3d(0, 0, 0);
     }
 
-    /* بطاقة الدعوة الرسمية - متناسقة ومثبتة الأحجام بين الهواتف */
     .official-invite-card {
       padding: 44px 12px 46px 12px;
       gap: 0;
@@ -877,22 +876,20 @@
     <!-- طبقة الانتقال الأبيض السريعة والناعمة -->
     <div id="white-transition-veil"></div>
 
-    <!-- شاشة الفيديو الافتتاحية مع صورة البداية رقم 7 -->
+    <!-- شاشة الفيديو الافتتاحية مع صورة البداية 7.jpg -->
     <div id="video-intro-screen" onclick="startVideoIntro()">
-      <img id="intro-poster-cover" src="7.jpg" alt="بداية الدعوة" class="intro-poster-cover">
-      <video id="intro-seal-video" src="intro.mp4" poster="7.jpg" playsinline webkit-playsinline muted preload="metadata"></video>
+      <img id="intro-poster-cover" src="7.jpg" alt="بداية الدعوة" class="intro-poster-cover" decoding="async">
+      <video id="intro-seal-video" src="intro.mp4" poster="7.jpg" playsinline webkit-playsinline muted preload="auto"></video>
       <div class="tap-to-open-label" id="tapToOpenLabel">TAP TO OPEN</div>
     </div>
 
-    <!-- القسم 1: الشاشة الأولى (خلفية رقم 1 + طبقات الصور 5 و 6 بنفس المقاس) -->
+    <!-- القسم 1: الشاشة الأولى (خلفية 1.jpg + طبقات الصور 5.png و 6.png بنفس المقاس) -->
     <header class="hero-full-screen">
-      <!-- أولاً: الأحرف (ملف 5) بنفس مقاس الخلفية -->
       <div class="hero-full-layer layer-5" id="heroInitialsWrap">
-        <img src="5.png" alt="أحرف العروسين" id="heroInitialsImg">
+        <img src="5.png" alt="أحرف العروسين" id="heroInitialsImg" decoding="async">
       </div>
-      <!-- ثانياً: الأسماء والتواريخ (ملف 6) بنفس مقاس الخلفية -->
       <div class="hero-full-layer layer-6" id="heroNamesDatesWrap">
-        <img src="6.png" alt="أحمد واستبرق - التاريخ" id="heroNamesDatesImg">
+        <img src="6.png" alt="أحمد واستبرق - التاريخ" id="heroNamesDatesImg" decoding="async">
       </div>
     </header>
 
@@ -902,7 +899,7 @@
       <section class="section-card official-invite-card">
 
         <div class="bismillah-img-wrap">
-          <img src="4.png" alt="بسم الله الرحمن الرحيم" onerror="this.onerror=null; this.src='4.jpg';">
+          <img src="4.png" alt="بسم الله الرحمن الرحيم" decoding="async">
         </div>
 
         <div class="invite-honor-line">بكلّ حبٍّ وسرور، يتشــرف</div>
@@ -918,7 +915,7 @@
         </div>
 
         <div class="invite-names-img-wrap">
-          <img src="3.png" alt="أحمد واستبرق" class="couple-names-img">
+          <img src="3.png" alt="أحمد واستبرق" class="couple-names-img" decoding="async">
         </div>
 
         <div class="invite-closing-line">
@@ -1000,7 +997,7 @@
         </div>
 
         <div class="closing-names-img-wrap">
-          <img src="3.png" alt="أحمد واستبرق" class="couple-names-img">
+          <img src="3.png" alt="أحمد واستبرق" class="couple-names-img" decoding="async">
         </div>
         <div class="wedding-date-closing">26.12.2026</div>
 
@@ -1044,101 +1041,6 @@
     }
     window.scrollTo(0, 0);
 
-    /* تحميل تلقائي ذكي للصور والفيديو بأي امتداد متوفر */
-    (function resolveMediaAssets() {
-      const heroEl = document.querySelector('.hero-full-screen');
-      const canvasEl = document.querySelector('.luxury-canvas');
-      const nameImages = document.querySelectorAll('.couple-names-img');
-      const initialsImg = document.getElementById('heroInitialsImg');
-      const namesDatesImg = document.getElementById('heroNamesDatesImg');
-      const posterCover = document.getElementById('intro-poster-cover');
-      const introVideo = document.getElementById('intro-seal-video');
-
-      function findFirstAvailable(prefix, extensions, callback) {
-        let index = 0;
-        function tryNext() {
-          if (index >= extensions.length) return;
-          const candidate = `${prefix}.${extensions[index]}`;
-          const tester = new Image();
-          tester.onload = () => callback(candidate);
-          tester.onerror = () => {
-            index++;
-            tryNext();
-          };
-          tester.src = `${candidate}?t=${Date.now()}`;
-        }
-        tryNext();
-      }
-
-      /* صورة البداية رقم 7 للفيديو (تظهر فوراً على Safari) */
-      findFirstAvailable('7', ['jpg', 'jpeg', 'png', 'webp', 'avif', 'JPG', 'JPEG', 'PNG', 'WEBP'], (foundUrl) => {
-        if (posterCover) {
-          posterCover.src = foundUrl;
-        }
-        if (introVideo) {
-          introVideo.setAttribute('poster', foundUrl);
-        }
-      });
-
-      /* الخلفية رقم 1 للشاشة الرئيسية والخلفية العامة */
-      findFirstAvailable('1', ['jpg', 'jpeg', 'png', 'webp', 'avif', 'JPG', 'JPEG', 'PNG', 'WEBP'], (foundUrl) => {
-        if (heroEl) {
-          heroEl.style.backgroundImage = `url('${foundUrl}')`;
-        }
-        if (canvasEl) {
-          canvasEl.style.backgroundImage = `linear-gradient(180deg, rgba(250, 248, 244, 0.88) 0%, rgba(242, 238, 229, 0.86) 55%, rgba(231, 225, 214, 0.92) 100%), url('${foundUrl}')`;
-        }
-      });
-
-      /* ملف رقم 5: الأحرف (نفس مقاس الخلفية) */
-      findFirstAvailable('5', ['png', 'webp', 'svg', 'PNG', 'WEBP', 'jpg', 'jpeg'], (foundUrl) => {
-        if (initialsImg) {
-          initialsImg.src = foundUrl;
-        }
-      });
-
-      /* ملف رقم 6: الأسماء والتواريخ (نفس مقاس الخلفية) */
-      findFirstAvailable('6', ['png', 'webp', 'svg', 'PNG', 'WEBP', 'jpg', 'jpeg'], (foundUrl) => {
-        if (namesDatesImg) {
-          namesDatesImg.src = foundUrl;
-        }
-      });
-
-      findFirstAvailable('3', ['png', 'webp', 'svg', 'PNG', 'WEBP', 'jpg', 'jpeg'], (foundUrl) => {
-        nameImages.forEach((img) => {
-          img.src = foundUrl;
-        });
-        if (namesDatesImg && namesDatesImg.getAttribute('src') === '6.png') {
-          namesDatesImg.onerror = () => {
-            namesDatesImg.src = foundUrl;
-          };
-        }
-      });
-
-      /* البحث عن ملف الفيديو الافتتاحي وتثبيت أول إطار له */
-      if (introVideo) {
-        const videoCandidates = ['intro.mp4', '1.mp4', 'video.mp4', 'seal.mp4', 'intro.mov'];
-        let vIdx = 0;
-
-        function tryNextVideo() {
-          if (vIdx >= videoCandidates.length) return;
-          introVideo.src = videoCandidates[vIdx];
-          introVideo.load();
-        }
-
-        introVideo.addEventListener('error', () => {
-          vIdx++;
-          tryNextVideo();
-        });
-
-        introVideo.addEventListener('loadedmetadata', () => {
-          try {
-            introVideo.currentTime = 0.01;
-          } catch (e) {}
-        }, { once: true });
-      }
-    })();
-
     const videoIntroScreen = document.getElementById('video-intro-screen');
     const tapToOpenLabel = document.getElementById('tapToOpenLabel');
     const posterCover = document.getElementById('intro-poster-cover');
@@ -1170,7 +1072,6 @@
         musicIcon.classList.add('fa-pause');
       }).catch(() => {});
 
-      /* تأخير قصير 300ms ثم يبدأ الفيديو لمدة 1350ms ليكون الفتح والاختفاء أسرع */
       const startDelay = 300;
       const videoPlayDuration = 1350;
 
@@ -1186,13 +1087,11 @@
         }
       }, startDelay);
 
-      /* البياض يظهر قبل نهاية الفيديو بقليل (عند 1050ms من بدء الفيديو) */
       setTimeout(() => {
         whiteTransitionVeil.classList.add('active');
         videoIntroScreen.classList.add('fast-hiding');
       }, startDelay + 1050);
 
-      /* إخفاء شاشة الفيديو بسرعة وكشف الخلفية رقم 1 */
       setTimeout(() => {
         videoIntroScreen.style.display = 'none';
         if (introSealVideo) {
@@ -1201,21 +1100,18 @@
         whiteTransitionVeil.classList.remove('active');
       }, startDelay + 1350);
 
-      /* ظهور الصورة 5 (الأحرف) بتلاشٍ حريري أسرع */
       setTimeout(() => {
         if (heroInitialsWrap) {
           heroInitialsWrap.classList.add('revealed');
         }
       }, startDelay + 1600);
 
-      /* ظهور الصورة 6 (الأسماء والتواريخ) بتلاشٍ حريري متدرج */
       setTimeout(() => {
         if (heroNamesDatesWrap) {
           heroNamesDatesWrap.classList.add('revealed');
         }
       }, startDelay + 2100);
 
-      /* إظهار زر التمرير التلقائي وبدء النزول الهادئ */
       setTimeout(() => {
         document.getElementById('autoScrollBtn').classList.add('visible');
         startAutoScroll();
@@ -1237,7 +1133,6 @@
       }
     }
 
-    /* محرك التمرير السلس المعتمد على الإطارات الفائقة النعومة مع إيقاف فوري عند أي لمسة يدوية */
     let autoScrollRaf = null;
     let isAutoScrolling = false;
     let lastScrollTime = 0;
